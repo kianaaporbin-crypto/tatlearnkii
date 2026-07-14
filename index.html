@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tatlearn — Aviation Learning Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --bg:#0A1220; --bg2:#131C2B; --bg3:#1D2A40;
+  --blue:#4E8CE8; --blue2:#3D6BB5; --orange:#FF8A3D; --ice:#CBD5E3;
+  --white:#FFFFFF; --gray:#96A3B5;
+  --line:rgba(150,170,200,.14);
+  --display:'Bebas Neue','Oswald','Arial Narrow',Impact,sans-serif;
+  --body:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:var(--bg);color:var(--white);font-family:var(--body);font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--blue);color:#10161F}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none;cursor:pointer}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+.glass{background:#04102447;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #cfe0ff4d}
+.container{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.section-pad{padding:clamp(76px,9vw,130px) 0}
+
+.eyebrow{display:inline-flex;align-items:center;gap:14px;color:var(--blue);font-size:11px;letter-spacing:.4em;text-transform:uppercase;font-weight:500}
+.eyebrow::before{content:"";width:44px;height:1px;background:var(--blue);opacity:.8}
+.h-display{font-family:var(--display);text-transform:uppercase;line-height:.92;letter-spacing:.045em;font-weight:400}
+.h-lg{font-size:clamp(38px,4.8vw,68px)}
+.lede{color:var(--gray);font-size:clamp(15px,1.2vw,17px);max-width:56ch}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:14px 32px;font-size:11px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;border-radius:3px;transition:transform .35s ease,box-shadow .35s ease,background .35s ease,border-color .35s ease,color .35s ease}
+.btn svg{width:15px;height:15px}
+.btn-primary{background:var(--blue);color:#10161F;border:1px solid rgba(220,235,255,.5);box-shadow:0 0 12px rgba(110,143,191,.2),0 6px 20px rgba(0,0,0,.45)}
+.btn-primary:hover{background:#89A6CC;box-shadow:0 0 20px rgba(110,143,191,.28),0 10px 24px rgba(0,0,0,.5);transform:translateY(-2px)}
+.btn-ghost{background:rgba(200,212,228,.03);color:var(--white);border:1px solid rgba(200,212,228,.3)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--ice);box-shadow:0 0 14px rgba(110,143,191,.15);transform:translateY(-2px)}
+.btn-sm{min-height:42px;padding:9px 20px;letter-spacing:.2em}
+
+/* ---------- Navbar ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:20px 0;transition:padding .45s ease,background .45s ease,border-color .45s ease,box-shadow .45s ease;border-bottom:1px solid transparent;animation:navIn .9s cubic-bezier(.22,1,.36,1) both}
+@keyframes navIn{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
+.nav.scrolled{padding:11px 0;background:rgba(10,16,26,.74);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom-color:var(--line);box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#10161F;display:grid;place-items:center;font-family:var(--display);font-size:20px;padding-top:2px;box-shadow:0 0 8px rgba(110,143,191,.22)}
+.brand-name{font-family:var(--display);font-size:24px;letter-spacing:.3em;padding-left:.3em}
+.brand-learn{font-size:15px;color:var(--orange);letter-spacing:.26em;margin-left:4px;vertical-align:1px}
+.brand-sub{display:block;font-family:var(--body);font-size:8px;letter-spacing:.42em;color:var(--gray);text-transform:uppercase;margin-top:1px}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{display:inline-block;padding:12px 14px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gray);position:relative;transition:color .3s}
+.nav-links a::after{content:"";position:absolute;left:14px;right:14px;bottom:7px;height:1px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{display:flex;align-items:center;gap:8px}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;background:transparent;border:1px solid transparent;border-radius:50%;color:var(--gray);transition:color .3s,border-color .3s}
+.icon-btn:hover{color:var(--ice);border-color:rgba(110,143,191,.4)}
+.icon-btn svg{width:18px;height:18px}
+.nav .btn{min-height:44px;padding:10px 22px}
+.menu-toggle{display:none}
+
+.mmenu{position:fixed;inset:0;z-index:60;background:rgba(10,16,26,.88);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.mmenu.open{display:flex}
+.mmenu a{font-family:var(--display);font-size:42px;letter-spacing:.12em;padding:8px 24px;color:var(--white)}
+.mmenu a:hover{color:var(--ice)}
+.mmenu .close{position:absolute;top:22px;right:22px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;background:
+  radial-gradient(90% 70% at 50% 108%,rgba(110,143,191,.10),transparent 60%),
+  radial-gradient(60% 45% at 82% 0%,rgba(115,140,180,.07),transparent 60%),
+  linear-gradient(180deg,#0D1523 0%,#0A1220 62%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:
+  radial-gradient(1.5px 1.5px at 12% 18%,rgba(200,212,228,.5),transparent 60%),
+  radial-gradient(1.5px 1.5px at 32% 9%,rgba(200,212,228,.35),transparent 60%),
+  radial-gradient(1.5px 1.5px at 58% 14%,rgba(200,212,228,.4),transparent 60%),
+  radial-gradient(1.5px 1.5px at 76% 7%,rgba(200,212,228,.3),transparent 60%),
+  radial-gradient(1.5px 1.5px at 90% 21%,rgba(200,212,228,.45),transparent 60%),
+  radial-gradient(1.5px 1.5px at 45% 25%,rgba(200,212,228,.25),transparent 60%);pointer-events:none}
+.hero-inner{position:relative;z-index:2;width:100%;padding-top:132px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero .eyebrow{animation:fadeUp .9s cubic-bezier(.22,1,.36,1) .15s both}
+.hero-title{margin:22px 0 8px;font-size:clamp(58px,9vw,132px);text-shadow:0 20px 60px rgba(0,0,0,.55)}
+.hero-title .row{display:block;overflow:hidden}
+.hero-title .row span{display:block;animation:riseIn 1.1s cubic-bezier(.22,1,.36,1) both}
+.hero-title .row:nth-child(2) span{animation-delay:.14s;color:transparent;-webkit-text-stroke:1.5px rgba(200,212,228,.8)}
+.hero-sub{max-width:62ch;color:var(--gray);font-size:clamp(14.5px,1.2vw,16.5px);animation:fadeUp 1s cubic-bezier(.22,1,.36,1) .5s both}
+.hero-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:32px;animation:fadeUp 1s cubic-bezier(.22,1,.36,1) .66s both}
+@keyframes riseIn{from{transform:translateY(110%)}to{transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+/* Background mini plane crossing the sky */
+.flight{position:absolute;top:13%;left:0;z-index:1;display:flex;align-items:center;pointer-events:none;opacity:0;animation:fly 19s linear infinite 2s;filter:drop-shadow(0 0 12px rgba(150,175,210,.35))}
+.flight .trail{width:170px;height:2px;background:linear-gradient(90deg,transparent,rgba(185,198,218,.6));border-radius:2px;margin-right:-5px}
+.flight .jet{width:28px;height:28px;fill:var(--ice);animation:bob 3.6s ease-in-out infinite alternate}
+@keyframes fly{0%{transform:translate(-16vw,3.5vh) rotate(-6deg);opacity:0}4%{opacity:.9}50%{opacity:.9}57%{transform:translate(112vw,-5vh) rotate(-6deg);opacity:0}100%{transform:translate(112vw,-5vh) rotate(-6deg);opacity:0}}
+@keyframes bob{from{transform:rotate(90deg) translateX(-2px)}to{transform:rotate(90deg) translateX(3px)}}
+
+/* ---------- Hero scene (big jet + crew) ---------- */
+.scene-wrap{position:relative;z-index:2;flex:1;display:flex;align-items:flex-end;justify-content:center;margin-top:14px}
+.scene{width:min(1400px,100%);height:auto}
+.scene text{font-family:var(--display)}
+.cloud{opacity:.9}
+.c1{animation:drift 80s ease-in-out infinite alternate}
+.c2{animation:drift 95s ease-in-out infinite alternate-reverse}
+.c3{animation:drift 70s ease-in-out infinite alternate 4s}
+@keyframes drift{from{transform:translateX(-50px)}to{transform:translateX(60px)}}
+.plane-anim{animation:taxi 2.6s cubic-bezier(.16,1,.3,1) .3s both}
+@keyframes taxi{from{transform:translateX(520px)}to{transform:none}}
+.crew,.ctag,.cshadow{opacity:0;animation:crewIn .8s cubic-bezier(.22,1,.36,1) both}
+.d1{animation-delay:3s}.d2{animation-delay:3.15s}.d3{animation-delay:3.3s}.d4{animation-delay:3.45s}.d5{animation-delay:3.6s}
+.climb{animation:climb 4.2s steps(7,end) 3.9s both}
+@keyframes climb{from{transform:translate(147px,127px)}to{transform:none}}
+@keyframes crewIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.ctag-box{fill:rgba(16,24,38,.75);stroke:rgba(200,212,228,.3)}
+.ctag-txt{fill:#D9E0E9;font-size:16px;letter-spacing:.16em}
+@media (max-width:640px){.ctag{display:none}}
+
+/* ---------- Section headers ---------- */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:clamp(38px,5vw,64px)}
+.sec-head h2{margin-top:18px}
+.sec-head .lede{margin-top:14px}
+
+/* ---------- Majors ---------- */
+.majors{background:linear-gradient(#0A1220,#0E1622 30%,#0A1220)}
+.mj-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.mj{position:relative;padding:40px 28px 34px;background:#121B2Acc;border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:transform .45s ease,border-color .45s ease;cursor:pointer}
+.mj::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--ice));transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
+.mj::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 0%,rgba(110,143,191,.10),transparent 70%);opacity:0;transition:opacity .5s ease;pointer-events:none}
+.mj:hover{transform:translateY(-6px);border-color:rgba(110,143,191,.5)}
+.mj:hover::before{transform:scaleX(1)}
+.mj:hover::after{opacity:1}
+.mj-icon{width:56px;height:56px;display:grid;place-items:center;border:1px solid rgba(110,143,191,.45);border-radius:4px;color:var(--blue);margin-bottom:24px;transition:transform .45s cubic-bezier(.22,1,.36,1),background .45s}
+.mj:hover .mj-icon{transform:translateY(-5px) scale(1.06);background:rgba(110,143,191,.1)}
+.mj-icon svg{width:26px;height:26px}
+.mj h3{font-family:var(--display);font-size:25px;letter-spacing:.08em;margin-bottom:8px}
+.mj p{color:var(--gray);font-size:13.5px}
+.mj .meta{margin-top:18px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ice)}
+.mj .meta b{color:var(--blue);font-weight:600}
+
+/* ---------- Courses ---------- */
+.crs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.crs{border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#121B2A;transition:transform .45s ease,border-color .45s ease,box-shadow .45s ease;display:flex;flex-direction:column}
+.crs:hover{transform:translateY(-6px);border-color:rgba(110,143,191,.55);box-shadow:0 0 18px rgba(110,143,191,.08),0 18px 40px rgba(0,0,0,.45)}
+.crs-cover{position:relative;height:150px;display:grid;place-items:center;overflow:hidden}
+.crs-cover svg{width:52px;height:52px;color:#E8EDF2;opacity:.95;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.crs:hover .crs-cover svg{transform:scale(1.12) translateY(-3px)}
+.cov-a{background:linear-gradient(140deg,#4A6A9C,#24344E)}
+.cov-b{background:linear-gradient(140deg,#6E8FBF,#2C3D5C)}
+.cov-c{background:linear-gradient(140deg,#4A5B78,#182338)}
+.cov-d{background:linear-gradient(140deg,#89A3C6,#33476B)}
+.pill{position:absolute;top:12px;left:12px;font-size:9.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#E8EDF2;background:rgba(14,20,32,.6);border:1px solid rgba(200,212,228,.35);padding:5px 10px;border-radius:20px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.pill-o{border-color:rgba(255,164,95,.6);color:#FFD9BC}
+.crs-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.crs-body .tag{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--blue)}
+.crs-body h3{font-family:var(--display);font-size:23px;letter-spacing:.06em;margin:8px 0 10px;line-height:1.05}
+.crs-meta{display:flex;flex-wrap:wrap;gap:12px;color:var(--gray);font-size:12px;letter-spacing:.04em;margin-bottom:18px}
+.crs-meta span{display:inline-flex;align-items:center;gap:6px}
+.crs-meta svg{width:13px;height:13px;color:var(--ice)}
+.crs .btn{margin-top:auto}
+
+/* ---------- Library ---------- */
+.library{background:linear-gradient(#0A1220,#0E1622 40%,#0A1220)}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.dcard{display:flex;flex-direction:column;background:#121B2A;border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:transform .45s ease,border-color .45s ease,box-shadow .45s ease}
+.dcard:hover{transform:translateY(-6px);border-color:rgba(110,143,191,.55);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.dcover{position:relative;height:172px;display:grid;place-items:center;background:linear-gradient(150deg,var(--c1),var(--c2));overflow:hidden}
+.dcover svg{width:94px;height:94px}
+.dcover::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 90% at 50% 0%,rgba(255,255,255,.08),transparent 60%);pointer-events:none}
+.dpdf{position:absolute;top:12px;right:12px;font-size:9.5px;font-weight:600;letter-spacing:.24em;color:#EFF3F8;background:rgba(10,16,26,.55);border:1px solid rgba(200,212,228,.35);padding:4px 9px;border-radius:16px}
+.dbody{display:flex;flex-direction:column;flex:1;padding:20px 20px 22px}
+.dbody .dmaj{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--blue)}
+.dbody h3{font-family:var(--display);font-size:22px;letter-spacing:.06em;margin:8px 0 4px;line-height:1.08}
+.dbody .dmeta{font-size:12px;color:var(--gray);letter-spacing:.05em;margin-bottom:16px}
+.btn-orange{background:var(--orange);color:#231204;border:1px solid rgba(255,220,190,.5)}
+.btn-orange:hover{background:#FFA45F;transform:translateY(-2px);box-shadow:0 8px 20px rgba(255,138,61,.25)}
+.dbody .btn{margin-top:auto;width:100%}
+
+/* ---------- Stats band ---------- */
+.stats-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:radial-gradient(70% 120% at 50% 0%,rgba(110,143,191,.06),transparent 70%)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.stat .num-row{font-family:var(--display);font-size:clamp(44px,4.5vw,62px);letter-spacing:.04em;color:var(--white)}
+.stat .num-row .suffix{color:var(--blue)}
+.stat .lbl{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gray);margin-top:4px}
+
+/* ---------- Testimonials ---------- */
+.tst-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tst{position:relative;padding:44px 40px;background:#131D2C;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.tst .q{position:absolute;top:-40px;right:4px;font-family:var(--display);font-size:210px;line-height:1;color:rgba(110,143,191,.08);pointer-events:none}
+.tst p{font-size:15.5px;color:#D9E4F5;max-width:48ch}
+.tst-who{display:flex;align-items:center;gap:14px;margin-top:26px}
+.avatar{width:46px;height:46px;border-radius:50%;border:1px solid rgba(110,143,191,.55);display:grid;place-items:center;font-family:var(--display);font-size:17px;color:var(--ice);background:#24344E}
+.tst-who .n{font-weight:500;font-size:14px;letter-spacing:.04em}
+.tst-who .r{font-size:11px;color:var(--gray);letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- CTA band ---------- */
+.cta-band{padding:clamp(60px,7vw,96px) 0}
+.cta-inner{position:relative;text-align:center;padding:clamp(48px,6vw,84px) 32px;border-radius:6px;overflow:hidden;background:linear-gradient(140deg,#24344E,#121B2A);border:1px solid rgba(110,143,191,.35)}
+.cta-inner::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 100% at 50% 0%,rgba(110,143,191,.14),transparent 70%);pointer-events:none}
+.cta-inner h2{position:relative}
+.cta-inner p{position:relative;color:var(--gray);max-width:52ch;margin:14px auto 30px}
+.cta-inner .btn{position:relative}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);padding:68px 0 0;background:#0B121D}
+.f-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px}
+.f-brand p{color:var(--gray);font-size:13.5px;max-width:34ch;margin-top:18px}
+.f-col h4{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--white);font-weight:500;margin-bottom:20px}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.f-col a{color:var(--gray);font-size:13.5px;transition:color .3s;letter-spacing:.03em}
+.f-col a:hover{color:var(--ice)}
+.f-bottom{margin-top:60px;padding:24px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--gray);font-size:12px;letter-spacing:.06em}
+.f-bottom .links{display:flex;gap:22px}
+
+/* ---------- Reveal on scroll ---------- */
+.js .reveal{opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1120px){
+  .mj-grid,.crs-grid{grid-template-columns:repeat(2,1fr)}
+  .dgrid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:920px){
+  .nav-links{display:none}
+  .menu-toggle{display:grid}
+  .nav .btn{display:none}
+  .sec-head{flex-direction:column;align-items:flex-start}
+  .tst-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr);row-gap:36px}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .hero-inner{padding-top:112px}
+}
+@media (max-width:560px){
+  .mj-grid,.crs-grid{grid-template-columns:1fr}
+  .dgrid{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+  .crew,.ctag,.cshadow{opacity:1}
+  .climb{transform:none}
+  .plane-anim{transform:none}
+  .flight{opacity:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ======================= NAVBAR ======================= -->
+<nav class="nav" id="nav" aria-label="Primary">
+  <div class="container nav-inner">
+    <a class="brand" href="#home" aria-label="TATLEARN Aviation Academy home">
+      <span class="brand-mark" aria-hidden="true">T</span>
+      <span><span class="brand-name">TAT<span class="brand-learn">LEARN</span></span><span class="brand-sub">Aviation Academy</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#majors">Majors</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#library">Library</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <button class="icon-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.8 16.8 21 21"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="btn btn-primary" href="#courses">Enroll Now</a>
+    </div>
+  </div>
+</nav>
+
+<div class="mmenu" id="mmenu">
+  <button class="icon-btn close" id="menuClose" aria-label="Close menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <a href="#home">Home</a>
+  <a href="#majors">Majors</a>
+  <a href="#courses">Courses</a>
+  <a href="#library">Library</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- ======================= HERO ======================= -->
+<header class="hero" id="home">
+
+  <div class="flight" aria-hidden="true">
+    <span class="trail"></span>
+    <svg class="jet" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+  </div>
+
+  <div class="container hero-inner">
+    <span class="eyebrow">Aviation Learning Platform</span>
+    <h1 class="h-display hero-title">
+      <span class="row"><span>Trained For</span></span>
+      <span class="row"><span>The Sky</span></span>
+    </h1>
+    <p class="hero-sub">Courses, manuals and study documents for the four crafts that keep aviation flying — pilots, cabin crew, A&amp;P mechanics and avionics engineers. Learn from real flight-line instructors, at your own pace.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#courses">Browse Courses
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="#majors">Explore Majors</a>
+    </div>
+  </div>
+
+  <!-- ======= Animated scene: big jet + four crew members ======= -->
+  <div class="scene-wrap">
+  <svg class="scene" viewBox="0 0 1400 760" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="fuseGrad2" x1="0" y1="323" x2="0" y2="549" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#A9B2C0"/>
+        <stop offset=".06" stop-color="#E6EAEF"/>
+        <stop offset=".2" stop-color="#F0F3F6"/>
+        <stop offset=".46" stop-color="#DEE4EB"/>
+        <stop offset=".74" stop-color="#B9C3D0"/>
+        <stop offset=".92" stop-color="#9FABBB"/>
+        <stop offset="1" stop-color="#AFB9C6"/>
+      </linearGradient>
+      <radialGradient id="radomeGrad" cx="200" cy="436" r="190" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#EFF2F5"/><stop offset=".6" stop-color="#D4DBE4"/><stop offset="1" stop-color="#B9C3D0"/>
+      </radialGradient>
+      <linearGradient id="glassGrad" x1="0" y1="352" x2="0" y2="416" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#4E6688"/><stop offset=".35" stop-color="#1A2740"/><stop offset="1" stop-color="#0F1826"/>
+      </linearGradient>
+      <linearGradient id="winGrad2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2C4160"/><stop offset="1" stop-color="#0F1724"/>
+      </linearGradient>
+      <linearGradient id="doorGlow" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFD08A"/><stop offset="1" stop-color="#B4661F"/>
+      </linearGradient>
+      <linearGradient id="swooshGrad" x1="540" y1="0" x2="1400" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#4A6A9C"/><stop offset="1" stop-color="#6E8FBF"/>
+      </linearGradient>
+      <linearGradient id="wingUnder" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#7C8CA3"/><stop offset="1" stop-color="#A3B0C2"/>
+      </linearGradient>
+      <linearGradient id="nacGrad2" x1="0" y1="506" x2="0" y2="618" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#F0F3F6"/><stop offset=".45" stop-color="#D6DDE6"/><stop offset="1" stop-color="#A2AEBF"/>
+      </linearGradient>
+      <linearGradient id="hazeGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgba(95,115,150,0)"/><stop offset="1" stop-color="rgba(95,115,150,.10)"/>
+      </linearGradient>
+      <linearGradient id="apronGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#121B2A"/><stop offset="1" stop-color="#0A101B"/>
+      </linearGradient>
+      <linearGradient id="attJak" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#46628F"/><stop offset="1" stop-color="#2A3D61"/>
+      </linearGradient>
+      <linearGradient id="skirtGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3A4E74"/><stop offset="1" stop-color="#233248"/>
+      </linearGradient>
+      <linearGradient id="navyJak" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#253A5C"/><stop offset="1" stop-color="#141F33"/>
+      </linearGradient>
+      <radialGradient id="glowRad" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="rgba(120,145,180,.10)"/><stop offset="1" stop-color="rgba(120,145,180,0)"/>
+      </radialGradient>
+      <radialGradient id="shadowRad" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="rgba(1,4,12,.85)"/><stop offset="1" stop-color="rgba(1,4,12,0)"/>
+      </radialGradient>
+      <linearGradient id="reflFade" x1="0" y1="640" x2="0" y2="760" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <mask id="reflMask"><rect x="0" y="640" width="1400" height="120" fill="url(#reflFade)"/></mask>
+
+      <!-- level fuselage: nose tip sits on the centerline -->
+      <path id="fuse2" d="M1400 323 L470 323 C388 324 322 331 276 344 C224 359 182 384 158 410 C146 424 142 434 144 442 C148 458 170 480 206 500 C248 522 312 540 400 547 L1400 549 Z"/>
+      <rect id="pw" x="430" y="424" width="13" height="20" rx="6" fill="url(#winGrad2)"/>
+      <clipPath id="cockpitWin"><path d="M298 355 L344 351 L349 372 L330 392 C319 395 308 398 298 400 Z"/></clipPath>
+    </defs>
+
+    <!-- ======= sky ======= -->
+    <ellipse cx="720" cy="560" rx="680" ry="200" fill="url(#glowRad)"/>
+    <g class="cloud c1" fill="#152C55">
+      <ellipse cx="200" cy="140" rx="78" ry="23"/><ellipse cx="262" cy="126" rx="52" ry="18"/><ellipse cx="144" cy="128" rx="42" ry="15"/>
+    </g>
+    <g class="cloud c2" fill="#1B3763">
+      <ellipse cx="1120" cy="96" rx="84" ry="24"/><ellipse cx="1186" cy="82" rx="52" ry="18"/><ellipse cx="1056" cy="84" rx="46" ry="16"/>
+    </g>
+    <g class="cloud c3" fill="#122747">
+      <ellipse cx="690" cy="72" rx="66" ry="19"/><ellipse cx="742" cy="60" rx="44" ry="15"/>
+    </g>
+
+    <!-- ======= distant airfield ======= -->
+    <rect x="0" y="596" width="1400" height="44" fill="url(#hazeGrad)"/>
+    <g opacity=".88">
+      <path d="M28 640 L28 586 Q118 552 208 586 L208 640 Z" fill="#131D30"/>
+      <rect x="28" y="586" width="180" height="9" fill="#16233A"/>
+      <g fill="#42546F"><rect x="52" y="574" width="9" height="6" rx="1"/><rect x="86" y="570" width="9" height="6" rx="1"/><rect x="120" y="568" width="9" height="6" rx="1"/><rect x="154" y="570" width="9" height="6" rx="1"/></g>
+      <path d="M1316 640 L1319 566 L1333 566 L1336 640 Z" fill="#131D30"/>
+      <path d="M1306 566 L1310 546 L1342 546 L1346 566 Z" fill="#16233A"/>
+      <rect x="1312" y="550" width="28" height="9" fill="#2A3D5C"/>
+      <rect x="1319" y="552" width="6" height="6" fill="#B7C7DC" opacity=".9"/>
+      <circle cx="1326" cy="540" r="2.6" fill="#FF4B3E">
+        <animate attributeName="opacity" values=".15;1;.15" dur="1.8s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+    <g fill="#B7C7DC" opacity=".5">
+      <circle cx="60" cy="634" r="2"/><circle cx="240" cy="634" r="2"/><circle cx="420" cy="634" r="2"/><circle cx="600" cy="634" r="2"/><circle cx="780" cy="634" r="2"/><circle cx="960" cy="634" r="2"/><circle cx="1140" cy="634" r="2"/><circle cx="1320" cy="634" r="2"/>
+    </g>
+
+    <!-- ======= apron ======= -->
+    <rect x="0" y="640" width="1400" height="120" fill="url(#apronGrad)"/>
+    <rect x="0" y="640" width="1400" height="2" fill="#2A3A55"/>
+    <g stroke="#161F30" stroke-width="2"><line x1="180" y1="648" x2="180" y2="760"/><line x1="420" y1="648" x2="420" y2="760"/><line x1="660" y1="648" x2="660" y2="760"/><line x1="900" y1="648" x2="900" y2="760"/><line x1="1140" y1="648" x2="1140" y2="760"/></g>
+    <path d="M302 760 L302 656" stroke="rgba(216,222,231,.32)" stroke-width="6" stroke-dasharray="18 14"/>
+    <line x1="276" y1="652" x2="328" y2="652" stroke="rgba(216,222,231,.38)" stroke-width="5"/>
+    <g fill="rgba(200,212,228,.14)">
+      <rect x="640" y="712" width="54" height="5" rx="2.5"/><rect x="820" y="712" width="54" height="5" rx="2.5"/><rect x="1000" y="712" width="54" height="5" rx="2.5"/><rect x="1180" y="712" width="54" height="5" rx="2.5"/>
+    </g>
+
+    <!-- faint reflection -->
+    <g mask="url(#reflMask)" transform="translate(0 1280) scale(1 -1)" opacity=".12">
+      <use href="#fuse2" fill="#9FB4D6"/>
+      <ellipse cx="1018" cy="562" rx="120" ry="56" fill="#9FB4D6"/>
+    </g>
+
+    <!-- ================= AIRBUS A320 ================= -->
+    <g class="plane-anim">
+      <ellipse cx="780" cy="641" rx="660" ry="15" fill="url(#shadowRad)"/>
+      <ellipse cx="1018" cy="641" rx="140" ry="10" fill="#01040C" opacity=".5"/>
+
+      <use href="#fuse2" fill="url(#fuseGrad2)"/>
+      <path d="M276 344 C224 359 182 384 158 410 C146 424 142 434 144 442 C148 458 170 480 206 500 C232 514 262 526 296 534 C270 468 268 404 276 344 Z" fill="url(#radomeGrad)"/>
+      <path d="M288 350 C254 394 252 458 284 504" fill="none" stroke="#96A6BC" stroke-width="2" opacity=".55"/>
+      <path d="M450 340 C700 334 1100 332 1400 332 L1400 343 C1100 343 700 345 466 351 Z" fill="#FFFFFF" opacity=".2"/>
+      <path d="M1400 324 L470 324 C388 325 322 332 276 345" fill="none" stroke="#8A9BB2" stroke-width="1.6" opacity=".45"/>
+      <g stroke="#7E90A8" stroke-width="1" opacity=".26">
+        <line x1="472" y1="330" x2="472" y2="546"/><line x1="762" y1="328" x2="762" y2="548"/><line x1="1052" y1="327" x2="1052" y2="548"/>
+        <path d="M420 373 L1400 366" fill="none"/><path d="M432 506 L1400 501" fill="none"/>
+      </g>
+
+      <!-- livery: blue swoosh + orange companion stripe -->
+      <path d="M540 549 C820 545 1120 520 1400 470 L1400 549 Z" fill="url(#swooshGrad)"/>
+      <path d="M540 545 C820 541 1120 516 1400 465" fill="none" stroke="#FF8A3D" stroke-width="5" opacity=".95"/>
+
+      <!-- windshield -->
+      <path d="M178 396 L258 356 L346 347 L353 373 L332 394 C298 405 246 415 210 418 C196 413 186 405 178 396 Z" fill="#C9D2DF"/>
+      <path d="M184 397 L260 360 L342 352 L347 372 L328 391 C298 401 248 410 212 413 C199 409 191 403 184 397 Z" fill="url(#glassGrad)"/>
+      <g stroke="#C9D2DF" stroke-width="4"><line x1="264" y1="360" x2="256" y2="409"/><line x1="306" y1="355" x2="298" y2="401"/></g>
+      <path d="M192 394 L240 368 L256 366 L208 396 Z" fill="#FFFFFF" opacity=".12"/>
+
+      <!-- pilot at the opened sliding window -->
+      <path d="M298 355 L344 351 L349 372 L330 392 C319 395 308 398 298 400 Z" fill="#10161F"/>
+      <g clip-path="url(#cockpitWin)">
+      <g transform="translate(321 400) scale(.78) translate(-321 -400)">
+        <path d="M303 393 Q303 383 313 382 L332 382 Q342 383 342 391 L342 399 Q321 403 303 400 Z" fill="#1D2C47"/>
+        <rect x="304" y="383" width="10" height="4.6" rx="2" fill="#131F33"/>
+        <g stroke="#E4E9EF" stroke-width=".9"><line x1="305" y1="384.3" x2="313" y2="384.3"/><line x1="305" y1="385.7" x2="313" y2="385.7"/><line x1="305" y1="387.1" x2="313" y2="387.1"/><line x1="305" y1="388.5" x2="313" y2="388.5"/></g>
+        <rect x="330" y="383" width="10" height="4.6" rx="2" fill="#131F33"/>
+        <g stroke="#E4E9EF" stroke-width=".9"><line x1="331" y1="384.3" x2="339" y2="384.3"/><line x1="331" y1="385.7" x2="339" y2="385.7"/><line x1="331" y1="387.1" x2="339" y2="387.1"/><line x1="331" y1="388.5" x2="339" y2="388.5"/></g>
+        <path d="M321 382 l-4.5 0 4.5 8.5 4.5 -8.5 z" fill="#FFFFFF"/>
+        <path d="M321 384 l-2 2.5 1.6 7 -1.6 2 2 3 2 -3 -1.6 -2 1.6 -7 z" fill="#4E8CE8"/>
+        <rect x="317" y="375" width="8" height="8" fill="#C68642"/>
+        <circle cx="321" cy="369" r="11.5" fill="#E0AC69"/>
+        <path d="M328 361 a11.5 11.5 0 0 1 4 8 a11.5 11.5 0 0 1 -2.5 7 q3.5 -8.5 -1.5 -15" fill="#C68642" opacity=".7"/>
+        <ellipse cx="317" cy="369" rx="1.8" ry="1.5" fill="#241812"><animate attributeName="ry" values="1.5;1.5;.2;1.5" keyTimes="0;.9;.94;1" dur="4.6s" repeatCount="indefinite"/></ellipse>
+        <ellipse cx="326" cy="369" rx="1.8" ry="1.5" fill="#241812"><animate attributeName="ry" values="1.5;1.5;.2;1.5" keyTimes="0;.9;.94;1" dur="4.6s" repeatCount="indefinite"/></ellipse>
+        <path d="M317 375 q4.5 3 9 0" fill="none" stroke="#8A5A3B" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M308 361 Q309 349 321 349 Q333 349 334 361 Z" fill="#F2F4F6"/>
+        <path d="M311 358 Q313 352 321 351.5" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+        <rect x="307" y="359" width="28" height="6" rx="3" fill="#131F33"/>
+        <line x1="308.5" y1="363.6" x2="333.5" y2="363.6" stroke="#C5D1DF" stroke-width="1.4"/>
+        <ellipse cx="321" cy="365" rx="13.5" ry="2.4" fill="#0A1119"/>
+        <path d="M321 355.5 m-6.5 0 q6.5 -4.5 13 0 q-3.2 2 -6.5 2 q-3.3 0 -6.5 -2" fill="#D9E0E9"/>
+        <circle cx="321" cy="355" r="1.7" fill="#4E8CE8"/>
+      </g>
+      </g>
+      <path d="M349 372 L330 392 C319 395 308 398 298 400" fill="none" stroke="#C9D2DF" stroke-width="3.5" stroke-linecap="round"/>
+      <rect x="290" y="357" width="13" height="30" rx="3" fill="url(#glassGrad)" opacity=".85" stroke="#C9D2DF" stroke-width="2"/>
+      <path d="M232 402 l22 -9" stroke="#0F1826" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M164 456 l-15 -3" stroke="#8FA0B5" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="206" cy="430" r="2.4" fill="#8FA0B5"/>
+
+      <!-- open door 1L with warm cabin light + swung door panel -->
+      <rect x="352" y="410" width="52" height="110" rx="16" fill="url(#doorGlow)"/>
+      <rect x="352" y="410" width="52" height="110" rx="16" fill="none" stroke="#97A7BC" stroke-width="2.5"/>
+      <rect x="358" y="416" width="40" height="98" rx="12" fill="#FFC66B" opacity=".55">
+        <animate attributeName="opacity" values=".55;.45;.55" dur="3.4s" repeatCount="indefinite"/>
+      </rect>
+      <g transform="rotate(-14 352 414)">
+        <rect x="308" y="408" width="44" height="104" rx="14" fill="#E6EAEF" stroke="#97A7BC" stroke-width="2"/>
+        <rect x="321" y="424" width="18" height="24" rx="7" fill="url(#winGrad2)"/>
+      </g>
+
+      <!-- titles: TAT + smaller LEARN -->
+      <text x="606" y="392" font-size="48" letter-spacing="10" fill="#33445F">TAT<tspan font-size="30" letter-spacing="8" dx="7" fill="#FF8A3D">LEARN</tspan></text>
+      <text x="612" y="412" font-size="10" letter-spacing="6" fill="#6B7E9C">AVIATION ACADEMY</text>
+      <text x="1300" y="462" font-size="15" letter-spacing="3" fill="#6B7E9C">N-TAT</text>
+
+      <!-- passenger windows -->
+      <g>
+        <use href="#pw"/><use href="#pw" x="30"/><use href="#pw" x="60"/><use href="#pw" x="90"/><use href="#pw" x="120"/><use href="#pw" x="150"/><use href="#pw" x="180"/><use href="#pw" x="210"/><use href="#pw" x="240"/><use href="#pw" x="270"/><use href="#pw" x="300"/><use href="#pw" x="330"/><use href="#pw" x="360"/><use href="#pw" x="390"/><use href="#pw" x="420"/><use href="#pw" x="450"/><use href="#pw" x="480"/><use href="#pw" x="510"/><use href="#pw" x="540"/><use href="#pw" x="570"/><use href="#pw" x="600"/><use href="#pw" x="630"/><use href="#pw" x="660"/><use href="#pw" x="690"/><use href="#pw" x="720"/><use href="#pw" x="750"/><use href="#pw" x="780"/><use href="#pw" x="810"/><use href="#pw" x="840"/><use href="#pw" x="870"/><use href="#pw" x="900"/><use href="#pw" x="930"/><use href="#pw" x="960"/>
+      </g>
+      <!-- a few cabin windows lit warm -->
+      <g fill="#FFC66B">
+        <rect x="670" y="424" width="13" height="20" rx="6"/>
+        <rect x="580" y="424" width="13" height="20" rx="6"/>
+        <rect x="760" y="424" width="13" height="20" rx="6">
+          <animate attributeName="opacity" values="1;.5;1;1" keyTimes="0;.48;.55;1" dur="5s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="940" y="424" width="13" height="20" rx="6"/>
+        <rect x="1180" y="424" width="13" height="20" rx="6"/>
+      </g>
+
+      <!-- crown fittings + RED anti-collision beacons -->
+      <path d="M712 323 l8 -13 8 13 z" fill="#C4CEDA"/>
+      <path d="M1082 323 l6 -10 6 10 z" fill="#C4CEDA"/>
+      <circle cx="900" cy="316" r="10" fill="#FF4B3E" opacity=".3">
+        <animate attributeName="opacity" values="0;.55;0;0" keyTimes="0;.1;.24;1" dur="1.5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="900" cy="316" r="4.6" fill="#FF4B3E">
+        <animate attributeName="opacity" values=".1;1;.1;.1" keyTimes="0;.1;.24;1" dur="1.5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="860" cy="553" r="4" fill="#FF4B3E">
+        <animate attributeName="opacity" values=".1;.1;1;.1" keyTimes="0;.5;.6;1" dur="1.5s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- avionics bay panel (open) -->
+      <rect x="600" y="543" width="30" height="10" rx="2" fill="#33445C"/>
+      <rect x="600" y="536" width="30" height="7" rx="2" fill="#C5D1DF" transform="rotate(-24 600 543)"/>
+      <circle cx="608" cy="548" r="2" fill="#B7C7DC"><animate attributeName="opacity" values="1;.3;1" dur="1.2s" repeatCount="indefinite"/></circle>
+
+      <!-- belly fairing -->
+      <path d="M1040 549 C1130 551 1230 562 1400 586 L1400 549 Z" fill="#9AA7B8"/>
+      <path d="M1040 549 C1130 551 1230 562 1400 586" fill="none" stroke="#7E90A8" stroke-width="1.6" opacity=".5"/>
+
+      <!-- wing underside + pylon -->
+      <path d="M1400 452 L1150 566 L1178 584 L1400 512 Z" fill="url(#wingUnder)"/>
+      <path d="M1400 452 L1150 566 L1160 572 L1400 462 Z" fill="#DEE4EB"/>
+      <path d="M1176 560 L1150 592 L1092 586 L1108 552 Z" fill="#B3BFCE"/>
+      <path d="M1150 592 L1092 586 L1108 552 L1128 556 Z" fill="#93A3B8"/>
+
+      <!-- LEAP engine (shut down, fan windmilling slowly) -->
+      <path d="M950 506 L1088 512 C1120 520 1136 540 1136 563 C1136 586 1120 604 1088 612 L950 618 C918 610 900 588 900 562 C900 536 918 514 950 506 Z" fill="url(#nacGrad2)"/>
+      <path d="M950 506 L1088 512 C1104 516 1116 524 1124 534 L954 526 C934 528 920 540 914 554 L902 554 C906 532 922 514 950 506 Z" fill="#FFFFFF" opacity=".25"/>
+      <line x1="1000" y1="509" x2="1002" y2="615" stroke="#93A3B8" stroke-width="1.6" opacity=".6"/>
+      <line x1="1062" y1="511" x2="1064" y2="613" stroke="#93A3B8" stroke-width="1.6" opacity=".6"/>
+      <path d="M960 594 C1000 600 1060 600 1096 592 L1096 600 C1060 608 1000 608 960 602 Z" fill="url(#swooshGrad)" opacity=".9"/>
+      <path d="M960 591 C1000 597 1060 597 1096 589 L1096 592 C1060 600 1000 600 960 594 Z" fill="#FF8A3D" opacity=".9"/>
+      <ellipse cx="1128" cy="563" rx="8" ry="21" fill="#93A3B8"/>
+      <ellipse cx="1131" cy="563" rx="4.5" ry="13" fill="#2B3B52"/>
+      <ellipse cx="912" cy="562" rx="24" ry="58" fill="#0E141F"/>
+      <ellipse cx="912" cy="562" rx="24" ry="58" fill="none" stroke="#E4E9EF" stroke-width="5"/>
+      <ellipse cx="912" cy="562" rx="19" ry="50" fill="none" stroke="#33445C" stroke-width="3"/>
+      <circle cx="913" cy="562" r="44" fill="#141C2A"/>
+      <g stroke="#6B7E9C" stroke-width="2.2" stroke-linecap="round">
+        <g>
+          <line x1="913" y1="519" x2="913" y2="605"/>
+          <line x1="876" y1="541" x2="950" y2="583"/>
+          <line x1="876" y1="583" x2="950" y2="541"/>
+          <line x1="891" y1="524" x2="935" y2="600"/>
+          <line x1="891" y1="600" x2="935" y2="524"/>
+          <line x1="870" y1="562" x2="956" y2="562"/>
+          <animateTransform attributeName="transform" type="rotate" from="0 913 562" to="360 913 562" dur="7s" repeatCount="indefinite"/>
+        </g>
+      </g>
+      <circle cx="913" cy="562" r="9.5" fill="#E4E9EF"/>
+      <path d="M913 555 a7 7 0 0 1 5 12" fill="none" stroke="#233248" stroke-width="2.6" stroke-linecap="round">
+        <animateTransform attributeName="transform" type="rotate" from="0 913 562" to="360 913 562" dur="7s" repeatCount="indefinite"/>
+      </path>
+
+      <!-- main gear -->
+      <g>
+        <line x1="1258" y1="566" x2="1258" y2="592" stroke="#5C6F92" stroke-width="13"/>
+        <line x1="1258" y1="570" x2="1258" y2="590" stroke="#C5D1DF" stroke-width="5"/>
+        <line x1="1258" y1="572" x2="1302" y2="560" stroke="#5C6F92" stroke-width="7"/>
+        <circle cx="1238" cy="604" r="36" fill="#0C1522"/><circle cx="1281" cy="604" r="36" fill="#080F1A"/>
+        <circle cx="1238" cy="604" r="13" fill="#C5D1DF"/><circle cx="1238" cy="604" r="4.5" fill="#4A5B78"/>
+        <path d="M1212 588 a36 36 0 0 1 32 -19" fill="none" stroke="#FFFFFF" stroke-width="3.4" opacity=".15"/>
+      </g>
+
+      <!-- nose gear -->
+      <g>
+        <rect x="266" y="549" width="11" height="48" rx="3" fill="#D8DEE7" transform="rotate(8 271 549)"/>
+        <rect x="346" y="549" width="11" height="48" rx="3" fill="#D8DEE7" transform="rotate(-8 351 549)"/>
+        <line x1="302" y1="550" x2="302" y2="602" stroke="#5C6F92" stroke-width="11"/>
+        <line x1="302" y1="556" x2="302" y2="600" stroke="#C5D1DF" stroke-width="4.5"/>
+        <path d="M297 580 l10 8 -10 8" fill="none" stroke="#8D9EB8" stroke-width="4"/>
+        <circle cx="289" cy="619" r="21" fill="#0C1522"/><circle cx="316" cy="619" r="21" fill="#080F1A"/>
+        <circle cx="289" cy="619" r="8" fill="#C5D1DF"/><circle cx="289" cy="619" r="3" fill="#4A5B78"/>
+        <path d="M274 609 a21 21 0 0 1 19 -11" fill="none" stroke="#FFFFFF" stroke-width="2.6" opacity=".16"/>
+      </g>
+    </g>
+
+    <!-- wheel chocks -->
+    <path d="M258 640 l16 0 0 -12 z" fill="#E3E9F1"/>
+    <path d="M348 640 l-16 0 0 -12 z" fill="#E3E9F1"/>
+
+    <!-- ================= AIRSTAIRS ================= -->
+    <g>
+      <path d="M404 520 L462 520 L462 528 L404 528 Z" fill="#C5D1DF"/>
+      <path d="M454 528 L578 644 L560 644 L442 532 Z" fill="#8D9EB8"/>
+      <path d="M454 528 L578 644 L572 644 L450 531 Z" fill="#FF8A3D" opacity=".9"/>
+      <g fill="#C5D1DF">
+        <rect x="450" y="536" width="20" height="6" rx="2"/><rect x="464" y="550" width="20" height="6" rx="2"/><rect x="479" y="564" width="20" height="6" rx="2"/><rect x="493" y="578" width="20" height="6" rx="2"/><rect x="508" y="592" width="20" height="6" rx="2"/><rect x="522" y="606" width="20" height="6" rx="2"/><rect x="537" y="620" width="20" height="6" rx="2"/><rect x="551" y="632" width="20" height="6" rx="2"/>
+      </g>
+      <g stroke="#8D9EB8" stroke-width="3.4">
+        <line x1="408" y1="520" x2="408" y2="492"/><line x1="458" y1="524" x2="458" y2="496"/><line x1="500" y1="566" x2="500" y2="538"/><line x1="542" y1="610" x2="542" y2="582"/><line x1="574" y1="638" x2="574" y2="610"/>
+        <path d="M408 492 L458 496 L574 610" fill="none"/>
+      </g>
+      <rect x="556" y="628" width="34" height="10" rx="3" fill="#33445C"/>
+      <circle cx="564" cy="640" r="7" fill="#0C1522"/><circle cx="582" cy="640" r="7" fill="#0C1522"/>
+      <circle cx="564" cy="640" r="2.4" fill="#C5D1DF"/><circle cx="582" cy="640" r="2.4" fill="#C5D1DF"/>
+    </g>
+
+    <!-- flight attendant climbing the stairs -->
+    <g transform="translate(434.5 434.5) scale(.62)">
+      <g class="crew d4">
+        <g class="climb">
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values=".8 75 200;-1 75 200;.8 75 200" dur="4.6s" repeatCount="indefinite"/>
+          <!-- legs + heels -->
+          <path d="M69 144 L67 186" stroke="#E9BE93" stroke-width="11" stroke-linecap="round"/>
+          <path d="M83 144 L85 186" stroke="#E9BE93" stroke-width="11" stroke-linecap="round"/>
+          <path d="M60 186 q-2 7 3 9 l14 0 q3 -5 -2 -11 z" fill="#131F33"/>
+          <path d="M66 195 l-3 7 3 0 z" fill="#131F33"/>
+          <path d="M92 186 q2 7 -3 9 l-14 0 q-3 -5 2 -11 z" fill="#131F33"/>
+          <path d="M86 195 l3 7 -3 0 z" fill="#131F33"/>
+          <!-- pencil skirt -->
+          <path d="M59 106 L93 106 L97 142 Q97 147 92 147 L60 147 Q55 147 55 142 Z" fill="url(#skirtGrad)"/>
+          <path d="M60 108 Q58 128 57 145" stroke="#FFFFFF" stroke-width="1.6" opacity=".22" fill="none"/>
+          <line x1="56" y1="141" x2="96" y2="141" stroke="#141F33" stroke-width="1.6"/>
+          <!-- blazer -->
+          <path d="M58 54 C58 48 65 45 70 45 L82 45 C87 45 94 48 94 54 L96 100 C96 108 91 112 84 112 L68 112 C61 112 56 108 56 100 Z" fill="url(#attJak)"/>
+          <path d="M90 54 L96 100 C96 108 91 112 84 112 L80 112 C88 100 91 76 90 54" fill="#233248" opacity=".5"/>
+          <path d="M76 47 L68 47 L76 66 L84 47 Z" fill="#F4F8FF"/>
+          <path d="M68 47 L76 58 L71 64 L64 51 Z" fill="#233248"/>
+          <path d="M84 47 L76 58 L81 64 L88 51 Z" fill="#233248"/>
+          <circle cx="76" cy="76" r="1.7" fill="#D9E0E9"/><circle cx="76" cy="86" r="1.7" fill="#D9E0E9"/><circle cx="76" cy="96" r="1.7" fill="#D9E0E9"/>
+          <path d="M64 82 m-1.5 0 l3 0 m-1.5 -1.5 l0 3" stroke="#D9E0E9" stroke-width="1.2"/>
+          <!-- scarf with fluttering tail -->
+          <circle cx="76" cy="56" r="3.2" fill="#B7C7DC"/>
+          <circle cx="74.6" cy="55" r="0.7" fill="#FFFFFF"/><circle cx="77.5" cy="57" r="0.7" fill="#FFFFFF"/>
+          <g>
+            <animateTransform attributeName="transform" type="rotate" values="0 76 58;6 76 58;0 76 58" dur="2.8s" repeatCount="indefinite"/>
+            <path d="M76 58 q-7 10 -3 20 q3 -2 5 -6 q3 6 6 7 q3 -12 -8 -21" fill="#B7C7DC"/>
+            <circle cx="72" cy="70" r="0.8" fill="#FFFFFF"/><circle cx="80" cy="72" r="0.8" fill="#FFFFFF"/>
+          </g>
+          <!-- left arm on hip -->
+          <path d="M60 57 C54 70 54 86 58 100" stroke="#46628F" stroke-width="11" stroke-linecap="round"/>
+          <ellipse cx="58" cy="104" rx="5.5" ry="6" fill="#F1C27D"/>
+          <path d="M54 106 v-2 a4 4 0 0 1 8 0 v2" fill="none" stroke="#2A3D61" stroke-width="3"/>
+          <rect x="42" y="108" width="32" height="42" rx="5" fill="#46628F"/>
+          <rect x="42" y="123" width="32" height="7" fill="#E4E9EF"/>
+          <rect x="42" y="108" width="32" height="42" rx="5" fill="none" stroke="#2A3D61" stroke-width="1.6"/>
+          <!-- right arm waving (two joints) -->
+          <g transform="translate(93 56)">
+            <animateTransform attributeName="transform" additive="sum" type="rotate" values="-4;6;-4" dur="3.4s" repeatCount="indefinite"/>
+            <path d="M0 0 C9 -4 15 -12 17 -22" stroke="#46628F" stroke-width="11" stroke-linecap="round"/>
+            <g transform="translate(17 -22)">
+              <animateTransform attributeName="transform" additive="sum" type="rotate" values="-14;16;-14" dur="1.7s" repeatCount="indefinite"/>
+              <path d="M0 0 C2 -8 2 -16 0 -23" stroke="#46628F" stroke-width="10" stroke-linecap="round"/>
+              <path d="M0 -20 L0 -24" stroke="#F1C27D" stroke-width="9" stroke-linecap="round"/>
+              <ellipse cx="0" cy="-27" rx="5.5" ry="6" fill="#F1C27D" stroke="#7A4E20" stroke-width="1.3"/>
+            </g>
+          </g>
+          <!-- head -->
+          <rect x="71" y="37" width="8" height="8" fill="#D9A066"/>
+          <circle cx="75" cy="27" r="13" fill="#F1C27D"/>
+          <path d="M83 17 a13 13 0 0 1 5 10 a13 13 0 0 1 -4 9 q4 -10 -1 -19" fill="#D9A066" opacity=".7"/>
+          <ellipse cx="70" cy="27" rx="2.1" ry="1.7" fill="#241812"><animate attributeName="ry" values="1.7;1.7;.2;1.7" keyTimes="0;.89;.93;1" dur="4.3s" repeatCount="indefinite"/></ellipse>
+          <ellipse cx="81" cy="27" rx="2.1" ry="1.7" fill="#241812"><animate attributeName="ry" values="1.7;1.7;.2;1.7" keyTimes="0;.89;.93;1" dur="4.3s" repeatCount="indefinite"/></ellipse>
+          <path d="M67.5 23.5 q2.5 -1.8 5 0 M78 23.5 q2.5 -1.8 5 0" stroke="#2A1B12" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <path d="M70 34.5 q5 3.4 10 0" fill="none" stroke="#A2646C" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- hair: side sweep + bun -->
+          <path d="M62 30 Q60 12 75 11 Q90 12 88 30 Q88 17 75 15 Q64 16 63 32 Z" fill="#2A1B12"/>
+          <path d="M66 15 q6 -3 12 -1" fill="none" stroke="#4A5B78" stroke-width="1.8"/>
+          <circle cx="88" cy="14" r="6.5" fill="#2A1B12"/>
+          <circle cx="86.5" cy="12" r="2" fill="#4E362A" opacity=".8"/>
+          <circle cx="64" cy="31" r="1.3" fill="#D9E0E9"/><circle cx="86" cy="31" r="1.3" fill="#D9E0E9"/>
+        </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- ================= MARSHALLER ================= -->
+    <g transform="translate(38.5 513.6) scale(.62)">
+      <g class="crew d1">
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values="-1 75 200;1 75 200;-1 75 200" dur="3.8s" repeatCount="indefinite"/>
+          <path d="M67 114 L65 190" stroke="#2B3A57" stroke-width="15" stroke-linecap="round"/>
+          <path d="M85 114 L88 190" stroke="#2B3A57" stroke-width="15" stroke-linecap="round"/>
+          <path d="M55 190 q-4 10 4 12 l18 0 q4 -6 -2 -14 z" fill="#0E1622"/>
+          <path d="M97 190 q4 10 -4 12 l-18 0 q-4 -6 2 -14 z" fill="#0E1622"/>
+          <path d="M58 54 C58 48 65 46 71 46 L82 46 C89 46 95 48 95 54 L98 108 C98 114 93 118 87 118 L66 118 C60 118 55 114 55 108 Z" fill="#182338"/>
+          <path d="M60 56 C60 51 66 49 71 49 L81 49 C87 49 93 51 93 56 L96 106 C96 112 91 116 86 116 L67 116 C61 116 57 112 57 106 Z" fill="#FF7A2E"/>
+          <rect x="58" y="70" width="37" height="8" fill="#E8EDF2"/>
+          <rect x="58" y="73" width="37" height="2.4" fill="#FFD24D"/>
+          <rect x="58" y="92" width="37" height="8" fill="#E8EDF2"/>
+          <rect x="58" y="95" width="37" height="2.4" fill="#FFD24D"/>
+          <path d="M76.5 49 V116" stroke="#C9541B" stroke-width="2"/>
+          <g transform="translate(58 56)">
+            <animateTransform attributeName="transform" additive="sum" type="rotate" values="-26;20;-26" dur="1.6s" repeatCount="indefinite"/>
+            <path d="M0 0 C-8 -8 -12 -20 -13 -32" stroke="#182338" stroke-width="13" stroke-linecap="round"/>
+            <path d="M-13 -32 C-13 -38 -13 -42 -13 -46" stroke="#C68642" stroke-width="10" stroke-linecap="round"/>
+            <ellipse cx="-13" cy="-48" rx="5.5" ry="6" fill="#C68642"/>
+            <g transform="translate(-13 -48) rotate(-8)">
+              <rect x="-3" y="-36" width="6" height="34" rx="3" fill="#FF6A2A"/>
+              <circle cx="0" cy="-38" r="4.5" fill="#FFD9A6">
+                <animate attributeName="opacity" values=".5;1;.5" dur="1.6s" repeatCount="indefinite"/>
+              </circle>
+            </g>
+          </g>
+          <g transform="translate(94 56)">
+            <animateTransform attributeName="transform" additive="sum" type="rotate" values="20;-26;20" dur="1.6s" repeatCount="indefinite"/>
+            <path d="M0 0 C8 -8 12 -20 13 -32" stroke="#182338" stroke-width="13" stroke-linecap="round"/>
+            <path d="M13 -32 C13 -38 13 -42 13 -46" stroke="#C68642" stroke-width="10" stroke-linecap="round"/>
+            <ellipse cx="13" cy="-48" rx="5.5" ry="6" fill="#C68642"/>
+            <g transform="translate(13 -48) rotate(8)">
+              <rect x="-3" y="-36" width="6" height="34" rx="3" fill="#FF6A2A"/>
+              <circle cx="0" cy="-38" r="4.5" fill="#FFD9A6">
+                <animate attributeName="opacity" values="1;.5;1" dur="1.6s" repeatCount="indefinite"/>
+              </circle>
+            </g>
+          </g>
+          <rect x="71" y="36" width="8" height="9" fill="#A66E35"/>
+          <circle cx="75" cy="27" r="13" fill="#C68642"/>
+          <path d="M83 17 a13 13 0 0 1 5 10 a13 13 0 0 1 -4 9 q4 -10 -1 -19" fill="#A66E35" opacity=".7"/>
+          <ellipse cx="70" cy="28" rx="2" ry="1.6" fill="#241812"><animate attributeName="ry" values="1.6;1.6;.2;1.6" keyTimes="0;.9;.94;1" dur="5s" repeatCount="indefinite"/></ellipse>
+          <ellipse cx="81" cy="28" rx="2" ry="1.6" fill="#241812"><animate attributeName="ry" values="1.6;1.6;.2;1.6" keyTimes="0;.9;.94;1" dur="5s" repeatCount="indefinite"/></ellipse>
+          <path d="M70 35 q5 3 10 0" fill="none" stroke="#8A5A3B" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="61" cy="29" r="5.5" fill="#233248"/><circle cx="61" cy="29" r="2.4" fill="#FF8A3D"/>
+          <circle cx="89" cy="29" r="5.5" fill="#233248"/><circle cx="89" cy="29" r="2.4" fill="#FF8A3D"/>
+          <path d="M61 24 Q75 8 89 24" fill="none" stroke="#233248" stroke-width="3.4"/>
+          <path d="M60 20 Q62 7 75 7 Q88 7 90 20 Z" fill="#182338"/>
+          <path d="M60 21 Q75 28 90 21 L90 24 Q75 32 60 24 Z" fill="#0A1119"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- ================= FIRST OFFICER (co-pilot) ================= -->
+    <g transform="translate(158.5 513.6) scale(.62)">
+      <g class="crew d2">
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values="-.7 75 200;.9 75 200;-.7 75 200" dur="5.2s" repeatCount="indefinite"/>
+          <path d="M68 114 L66 190" stroke="#182338" stroke-width="15" stroke-linecap="round"/>
+          <path d="M84 114 L87 190" stroke="#182338" stroke-width="15" stroke-linecap="round"/>
+          <path d="M55 190 q-3 9 4 11 l18 0 q3 -6 -2 -13 z" fill="#0A1119"/>
+          <path d="M97 190 q3 9 -4 11 l-18 0 q-3 -6 2 -13 z" fill="#0A1119"/>
+          <path d="M57 54 C57 48 64 45 70 45 L82 45 C89 45 96 48 96 54 L99 104 C99 112 93 118 85 118 L67 118 C59 118 53 112 53 104 Z" fill="url(#navyJak)"/>
+          <path d="M76.5 60 V116" stroke="#15202F" stroke-width="2"/>
+          <circle cx="80" cy="90" r="1.8" fill="#C5D1DF"/><circle cx="80" cy="102" r="1.8" fill="#C5D1DF"/>
+          <path d="M76.5 47 L66 47 L76.5 74 L87 47 Z" fill="#F4F8FF"/>
+          <path d="M76.5 50 l-4 5 3 20 -3 5 4 7 4 -7 -3 -5 3 -20 z" fill="#233248"/>
+          <path d="M66 47 L76.5 60 L70 68 L62 52 Z" fill="#15202F"/>
+          <path d="M87 47 L76.5 60 L83 68 L91 52 Z" fill="#15202F"/>
+          <rect x="53" y="47" width="15" height="6" rx="2" fill="#15202F"/>
+          <g stroke="#E4E9EF" stroke-width="1.2"><line x1="55" y1="48.7" x2="66" y2="48.7"/><line x1="55" y1="50.5" x2="66" y2="50.5"/><line x1="55" y1="52.3" x2="66" y2="52.3"/></g>
+          <rect x="85" y="47" width="15" height="6" rx="2" fill="#15202F"/>
+          <g stroke="#E4E9EF" stroke-width="1.2"><line x1="87" y1="48.7" x2="98" y2="48.7"/><line x1="87" y1="50.5" x2="98" y2="50.5"/><line x1="87" y1="52.3" x2="98" y2="52.3"/></g>
+          <path d="M59 58 C51 74 50 92 55 106" stroke="#20304F" stroke-width="13" stroke-linecap="round"/>
+          <g stroke="#E4E9EF" stroke-width="1.4"><path d="M50 96 l9 2"/><path d="M50 99.5 l9 2"/><path d="M49.5 103 l9 2"/></g>
+          <ellipse cx="56" cy="112" rx="6" ry="6.5" fill="#E0AC69"/>
+          <g transform="translate(96 58)">
+            <animateTransform attributeName="transform" additive="sum" type="rotate" values="0;-5;0" dur="4.4s" repeatCount="indefinite"/>
+            <path d="M0 0 C8 6 11 18 10 32" stroke="#20304F" stroke-width="13" stroke-linecap="round"/>
+            <g stroke="#E4E9EF" stroke-width="1.4"><path d="M6 24 l9 -1.5"/><path d="M6.5 27.5 l9 -1.5"/><path d="M7 31 l9 -1.5"/></g>
+            <ellipse cx="10" cy="37" rx="6" ry="6.5" fill="#E0AC69"/>
+          </g>
+          <rect x="99" y="98" width="18" height="5" rx="2.5" fill="#33445C"/>
+          <line x1="102" y1="103" x2="102" y2="150" stroke="#8D9EB8" stroke-width="3.4"/>
+          <line x1="114" y1="103" x2="114" y2="150" stroke="#8D9EB8" stroke-width="3.4"/>
+          <rect x="92" y="148" width="32" height="54" rx="6" fill="#253A5C"/>
+          <rect x="92" y="166" width="32" height="9" fill="#FF8A3D"/>
+          <line x1="100" y1="148" x2="100" y2="202" stroke="#141F33" stroke-width="2"/>
+          <line x1="116" y1="148" x2="116" y2="202" stroke="#141F33" stroke-width="2"/>
+          <circle cx="98" cy="204" r="4.5" fill="#0A1119"/><circle cx="118" cy="204" r="4.5" fill="#0A1119"/>
+          <rect x="71" y="36" width="8" height="9" fill="#C68642"/>
+          <circle cx="75" cy="27" r="13" fill="#E0AC69"/>
+          <path d="M83 17 a13 13 0 0 1 5 10 a13 13 0 0 1 -4 9 q4 -10 -1 -19" fill="#C68642" opacity=".7"/>
+          <path d="M62 26 q1 6 4 9 l0 -8 z" fill="#241812"/>
+          <path d="M88 26 q-1 6 -4 9 l0 -8 z" fill="#241812"/>
+          <path d="M62 25 q6 -2.5 11.5 0 q1.5 -1 3 0 q5.5 -2.5 11.5 0 l-.5 3.5 q-1.5 6.5 -7 6.5 q-5.5 0 -6.5 -6 q-1 6 -6.5 6 q-5.5 0 -7 -6.5 z" fill="#10161F"/>
+          <path d="M65 27 l6 3" stroke="#E4E9EF" stroke-width="1.1" opacity=".55"/>
+          <path d="M80 27 l6 3" stroke="#E4E9EF" stroke-width="1.1" opacity=".55"/>
+          <path d="M70 35.5 q5 3 10 0" fill="none" stroke="#8A5A3B" stroke-width="1.6" stroke-linecap="round"/>
+          <g>
+            <animateTransform attributeName="transform" type="rotate" values="0 75 46;4 75 46;0 75 46" dur="4.6s" repeatCount="indefinite"/>
+          </g>
+          <path d="M59 18 Q61 4 75 4 Q89 4 91 18 Z" fill="#1D2C47"/>
+          <path d="M63 16 Q65 8 75 7" fill="none" stroke="#3A4C70" stroke-width="2.2"/>
+          <rect x="58" y="16" width="34" height="7" rx="3" fill="#131F33"/>
+          <line x1="60" y1="21.5" x2="90" y2="21.5" stroke="#C5D1DF" stroke-width="1.6"/>
+          <path d="M60 23 Q75 32 90 23 L90 26 Q75 36 60 26 Z" fill="#0A1119"/>
+          <path d="M75 12 m-8 0 q8 -5.5 16 0 q-4 2.4 -8 2.4 q-4 0 -8 -2.4" fill="#D9E0E9"/>
+          <circle cx="75" cy="11.6" r="1.9" fill="#4E8CE8"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- ================= AVIONICS ENGINEER ================= -->
+    <g transform="translate(538.5 513.6) scale(.62)">
+      <g class="crew d3">
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values=".8 75 200;-.8 75 200;.8 75 200" dur="4.9s" repeatCount="indefinite"/>
+          <!-- legs -->
+          <path d="M68 114 L66 190" stroke="#4A5B78" stroke-width="14" stroke-linecap="round"/>
+          <path d="M84 114 L86 190" stroke="#4A5B78" stroke-width="14" stroke-linecap="round"/>
+          <path d="M56 190 q-3 9 4 11 l17 0 q3 -6 -2 -13 z" fill="#233248"/>
+          <path d="M96 190 q3 9 -4 11 l-17 0 q-3 -6 2 -13 z" fill="#233248"/>
+          <path d="M58 198 h16 M80 198 h16" stroke="#EDF3FC" stroke-width="2"/>
+          <!-- torso shirt -->
+          <path d="M58 54 C58 48 65 46 71 46 L81 46 C88 46 94 48 94 54 L96 106 C96 112 91 116 85 116 L67 116 C61 116 56 112 56 106 Z" fill="#9FB4CE"/>
+          <path d="M90 54 L96 106 C96 112 91 116 85 116 L80 116 C88 108 92 82 90 54" fill="#7E93B4" opacity=".55"/>
+          <path d="M69 46 L75 54 L81 46" fill="none" stroke="#D9E0E9" stroke-width="3"/>
+          <rect x="63" y="60" width="11" height="13" rx="2" fill="#8CA6C9"/>
+          <line x1="66" y1="57" x2="66" y2="68" stroke="#F4F8FF" stroke-width="2"/>
+          <line x1="70" y1="57" x2="70" y2="68" stroke="#4A6A9C" stroke-width="2"/>
+          <!-- lanyard + badge (swaying) -->
+          <path d="M70 48 L74 74 M80 48 L76 74" stroke="#4A6A9C" stroke-width="2.4"/>
+          <g>
+            <animateTransform attributeName="transform" type="rotate" values="0 75 74;3.5 75 74;0 75 74" dur="3.1s" repeatCount="indefinite"/>
+            <rect x="69" y="74" width="12" height="16" rx="2" fill="#F4F8FF"/>
+            <rect x="69" y="74" width="12" height="4" fill="#4A6A9C"/>
+            <line x1="71" y1="82" x2="79" y2="82" stroke="#96A3B5" stroke-width="1.4"/>
+            <line x1="71" y1="85" x2="77" y2="85" stroke="#96A3B5" stroke-width="1.4"/>
+          </g>
+          <!-- left arm holds tablet up -->
+          <path d="M60 56 C52 66 52 80 58 90" stroke="#9FB4CE" stroke-width="12" stroke-linecap="round"/>
+          <path d="M58 90 C59 95 61 98 64 100" stroke="#FFDBAC" stroke-width="10" stroke-linecap="round"/>
+          <ellipse cx="65" cy="102" rx="5.5" ry="6" fill="#FFDBAC"/>
+          <!-- tablet -->
+          <g transform="rotate(-8 72 96)">
+            <rect x="52" y="86" width="40" height="27" rx="3.5" fill="#131F33"/>
+            <rect x="55" y="89" width="34" height="21" rx="2" fill="#1D3050"/>
+            <path d="M58 100 q4 -9 8 0 t8 0 t8 0" fill="none" stroke="#89A3C6" stroke-width="1.7" stroke-dasharray="46" stroke-linecap="round">
+              <animate attributeName="stroke-dashoffset" values="92;0" dur="1.8s" repeatCount="indefinite"/>
+            </path>
+            <circle cx="59" cy="93" r="1.7" fill="#B7C7DC"><animate attributeName="opacity" values="1;.15;1" dur="1.4s" repeatCount="indefinite"/></circle>
+            <circle cx="64" cy="93" r="1.7" fill="#E8EDF2"><animate attributeName="opacity" values=".15;1;.15" dur="1.4s" repeatCount="indefinite"/></circle>
+          </g>
+          <!-- right arm taps screen -->
+          <g transform="translate(92 56)">
+            <animateTransform attributeName="transform" additive="sum" type="rotate" values="0;5;0" dur="2.6s" repeatCount="indefinite"/>
+            <path d="M0 0 C6 8 6 20 0 30" stroke="#9FB4CE" stroke-width="12" stroke-linecap="round"/>
+            <g transform="translate(0 30)">
+              <animateTransform attributeName="transform" additive="sum" type="rotate" values="0;10;0" dur=".9s" repeatCount="indefinite"/>
+              <path d="M0 0 C-4 5 -9 8 -14 9" stroke="#FFDBAC" stroke-width="9.5" stroke-linecap="round"/>
+              <ellipse cx="-16" cy="9" rx="5" ry="5.5" fill="#FFDBAC"/>
+            </g>
+          </g>
+          <!-- head (tilted toward screen) -->
+          <g>
+            <animateTransform attributeName="transform" type="rotate" values="4 75 46;8 75 46;4 75 46" dur="3.4s" repeatCount="indefinite"/>
+            <rect x="71" y="36" width="8" height="9" fill="#E3B98A"/>
+            <circle cx="75" cy="27" r="13" fill="#FFDBAC"/>
+            <path d="M83 17 a13 13 0 0 1 5 10 a13 13 0 0 1 -4 9 q4 -10 -1 -19" fill="#E3B98A" opacity=".7"/>
+            <path d="M62 24 Q62 12 75 12 Q88 12 88 24 Q85 15 75 15 Q65 15 62 24 Z" fill="#5B3A21"/>
+            <path d="M66 15 q5 -3 10 -1" fill="none" stroke="#7A5230" stroke-width="2"/>
+            <rect x="64" y="24" width="9" height="8" rx="3" fill="rgba(20,35,60,.25)" stroke="#D9E0E9" stroke-width="1.7"/>
+            <rect x="77" y="24" width="9" height="8" rx="3" fill="rgba(20,35,60,.25)" stroke="#D9E0E9" stroke-width="1.7"/>
+            <line x1="73" y1="27" x2="77" y2="27" stroke="#D9E0E9" stroke-width="1.7"/>
+            <ellipse cx="68.5" cy="28" rx="1.9" ry="1.5" fill="#241812"><animate attributeName="ry" values="1.5;1.5;.2;1.5" keyTimes="0;.88;.92;1" dur="5.6s" repeatCount="indefinite"/></ellipse>
+            <ellipse cx="81.5" cy="28" rx="1.9" ry="1.5" fill="#241812"><animate attributeName="ry" values="1.5;1.5;.2;1.5" keyTimes="0;.88;.92;1" dur="5.6s" repeatCount="indefinite"/></ellipse>
+            <path d="M71 36 q4 2 8 0" fill="none" stroke="#9A6A4A" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- headset -->
+            <path d="M61 22 Q75 6 89 22" fill="none" stroke="#1D2C47" stroke-width="3.6"/>
+            <rect x="57" y="22" width="7" height="12" rx="3.5" fill="#1D2C47"/><rect x="58.5" y="24" width="4" height="8" rx="2" fill="#6E8FBF"/>
+            <rect x="86" y="22" width="7" height="12" rx="3.5" fill="#1D2C47"/><rect x="87.5" y="24" width="4" height="8" rx="2" fill="#6E8FBF"/>
+            <path d="M63 33 Q66 40 72 40" fill="none" stroke="#1D2C47" stroke-width="2.4"/>
+            <circle cx="73" cy="40" r="2" fill="#1D2C47"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <!-- cable from tablet to avionics bay -->
+    <g class="crew d3">
+      <path d="M614 553 C616 566 606 572 596 576" fill="none" stroke="#4E8CE8" stroke-width="2.4"/>
+      <rect x="596" y="622" width="28" height="16" rx="3" fill="#1D2C47"/>
+      <line x1="602" y1="622" x2="602" y2="613" stroke="#8CA6C9" stroke-width="2.4"/>
+      <circle cx="617" cy="630" r="2.4" fill="#FF8A3D"><animate attributeName="opacity" values="1;.2;1" dur="1.3s" repeatCount="indefinite"/></circle>
+      <path d="M596 576 C588 592 600 606 610 622" fill="none" stroke="#4E8CE8" stroke-width="2.4"/>
+    </g>
+
+    <!-- ================= A&P MECHANIC (inspecting the engine) ================= -->
+    <g transform="translate(805.5 513.6) scale(.62)">
+      <g class="crew d5">
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values="-.8 75 200;.8 75 200;-.8 75 200" dur="4.4s" repeatCount="indefinite"/>
+          <path d="M67 116 L65 190" stroke="#374B72" stroke-width="16" stroke-linecap="round"/>
+          <path d="M85 116 L88 190" stroke="#374B72" stroke-width="16" stroke-linecap="round"/>
+          <path d="M55 190 q-4 10 4 12 l18 0 q4 -6 -2 -14 z" fill="#0E1622"/>
+          <path d="M97 190 q4 10 -4 12 l-18 0 q-4 -6 2 -14 z" fill="#0E1622"/>
+          <path d="M58 54 C58 48 65 46 71 46 L82 46 C89 46 95 48 95 54 L98 108 C98 114 93 118 87 118 L66 118 C60 118 55 114 55 108 Z" fill="#3D5480"/>
+          <path d="M76.5 48 V118" stroke="#D9E0E9" stroke-width="2" stroke-dasharray="3 3"/>
+          <rect x="58" y="52" width="14" height="58" rx="6" fill="#F4F8FF"/>
+          <rect x="81" y="52" width="14" height="58" rx="6" fill="#F4F8FF"/>
+          <rect x="58" y="72" width="14" height="7" fill="#C4D0DF"/><rect x="58" y="74.5" width="14" height="2" fill="#FFFFFF"/>
+          <rect x="81" y="72" width="14" height="7" fill="#C4D0DF"/><rect x="81" y="74.5" width="14" height="2" fill="#FFFFFF"/>
+          <rect x="58" y="92" width="14" height="7" fill="#C4D0DF"/><rect x="58" y="94.5" width="14" height="2" fill="#FFFFFF"/>
+          <rect x="81" y="92" width="14" height="7" fill="#C4D0DF"/><rect x="81" y="94.5" width="14" height="2" fill="#FFFFFF"/>
+          <rect x="55" y="112" width="43" height="7" rx="2" fill="#141F33"/>
+          <rect x="73" y="112" width="7" height="7" rx="1.5" fill="#C5D1DF"/>
+          <path d="M60 58 C52 70 50 84 54 96" stroke="#3D5480" stroke-width="13" stroke-linecap="round"/>
+          <path d="M54 96 C55 102 56 106 58 110" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+          <ellipse cx="59" cy="113" rx="6" ry="6.5" fill="#8D5524"/>
+          <rect x="46" y="112" width="24" height="32" rx="3" fill="#E4E9EF"/>
+          <rect x="52" y="108" width="12" height="8" rx="2" fill="#8D9EB8"/>
+          <g stroke="#96A3B5" stroke-width="1.6"><line x1="50" y1="122" x2="66" y2="122"/><line x1="50" y1="128" x2="66" y2="128"/><line x1="50" y1="134" x2="62" y2="134"/></g>
+          <g transform="translate(94 58)">
+            <animateTransform attributeName="transform" additive="sum" type="rotate" values="0;-7;0" dur="2.2s" repeatCount="indefinite"/>
+            <path d="M0 0 C10 -6 18 -14 24 -24" stroke="#3D5480" stroke-width="14" stroke-linecap="round"/>
+            <path d="M24 -24 C28 -30 31 -36 33 -42" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+            <ellipse cx="34" cy="-45" rx="6" ry="6.5" fill="#8D5524"/>
+          </g>
+          <rect x="71" y="36" width="8" height="9" fill="#6B3E17"/>
+          <g>
+            <animateTransform attributeName="transform" type="rotate" values="-6 75 46;-10 75 46;-6 75 46" dur="3.4s" repeatCount="indefinite"/>
+            <circle cx="75" cy="27" r="13" fill="#8D5524"/>
+            <path d="M83 17 a13 13 0 0 1 5 10 a13 13 0 0 1 -4 9 q4 -10 -1 -19" fill="#6B3E17" opacity=".7"/>
+            <ellipse cx="82" cy="34" rx="2.6" ry="1.8" fill="#3A2E24" opacity=".8"/>
+            <rect x="64" y="24" width="22" height="8" rx="4" fill="rgba(220,232,251,.28)" stroke="#D9E0E9" stroke-width="1.6"/>
+            <ellipse cx="70" cy="28" rx="2" ry="1.6" fill="#241812"><animate attributeName="ry" values="1.6;1.6;.2;1.6" keyTimes="0;.9;.94;1" dur="4.8s" repeatCount="indefinite"/></ellipse>
+            <ellipse cx="80" cy="28" rx="2" ry="1.6" fill="#241812"><animate attributeName="ry" values="1.6;1.6;.2;1.6" keyTimes="0;.9;.94;1" dur="4.8s" repeatCount="indefinite"/></ellipse>
+            <path d="M70 36 q4 2.4 8 0" fill="none" stroke="#4E3226" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="61" cy="29" r="5.5" fill="#233248"/><circle cx="61" cy="29" r="2.4" fill="#4E8CE8"/>
+            <circle cx="89" cy="29" r="5.5" fill="#233248"/><circle cx="89" cy="29" r="2.4" fill="#4E8CE8"/>
+            <path d="M61 24 Q75 8 89 24" fill="none" stroke="#233248" stroke-width="3.4"/>
+            <path d="M60 21 Q60 6 75 6 Q90 6 90 21 Z" fill="#F4F8FF"/>
+            <path d="M63 19 Q63 9 75 9" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>
+            <rect x="56" y="20" width="38" height="6" rx="3" fill="#D9E0E9"/>
+            <rect x="71" y="12" width="8" height="5" rx="2" fill="#FF8A3D"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- ================= ROLE TAGS ================= -->
+    <g class="ctag d1"><rect class="ctag-box" x="30" y="660" width="110" height="28" rx="14"/><text class="ctag-txt" x="85" y="679" text-anchor="middle">MARSHALLER</text></g>
+    <g class="ctag d2"><rect class="ctag-box" x="144" y="694" width="122" height="28" rx="14"/><text class="ctag-txt" x="205" y="713" text-anchor="middle">FIRST OFFICER</text></g>
+    <g class="ctag d4"><rect class="ctag-box" x="446" y="660" width="108" height="28" rx="14"/><text class="ctag-txt" x="500" y="679" text-anchor="middle">CABIN CREW</text></g>
+    <g class="ctag d3"><rect class="ctag-box" x="534" y="694" width="102" height="28" rx="14"/><text class="ctag-txt" x="585" y="713" text-anchor="middle">AVIONICS</text></g>
+    <g class="ctag d5"><rect class="ctag-box" x="791" y="660" width="122" height="28" rx="14"/><text class="ctag-txt" x="852" y="679" text-anchor="middle">A&amp;P MECHANIC</text></g>
+  </svg>
+  </div>
+</header>
+
+<!-- ======================= MAJORS ======================= -->
+<section class="section-pad majors" id="majors">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">Four Majors</span>
+        <h2 class="h-display h-lg">Choose Your Path</h2>
+      </div>
+      <p class="lede">Structured learning tracks built around real airline and MRO standards — start from zero or level up an existing license.</p>
+    </div>
+
+    <div class="mj-grid reveal" data-stagger>
+      <a class="mj" href="#courses">
+        <div class="mj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></div>
+        <h3>Pilot</h3>
+        <p>PPL to ATPL theory — aerodynamics, navigation, meteorology, air law and IFR procedures.</p>
+        <div class="meta"><b>28</b> courses · <b>96</b> documents</div>
+      </a>
+      <a class="mj" href="#courses">
+        <div class="mj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
+        <h3>Avionics</h3>
+        <p>Aircraft electrical systems, wiring, instruments, radios, autopilot and troubleshooting.</p>
+        <div class="meta"><b>22</b> courses · <b>134</b> documents</div>
+      </a>
+      <a class="mj" href="#courses">
+        <div class="mj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6a2 2 0 0 0 0 2.8l.6.6a2 2 0 0 0 2.8 0l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.8-.7-.7-2.8z"/></svg></div>
+        <h3>A&amp;P Maintenance</h3>
+        <p>Airframe &amp; Powerplant — structures, hydraulics, engines, inspection and FAA written prep.</p>
+        <div class="meta"><b>26</b> courses · <b>150</b> documents</div>
+      </a>
+      <a class="mj" href="#courses">
+        <div class="mj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.4"/><path d="M5.5 16.5c.6-2 1.9-3 3.5-3s2.9 1 3.5 3"/><path d="M15 9h4M15 13h4"/></svg></div>
+        <h3>Flight Attendant</h3>
+        <p>Cabin safety, emergency procedures, first aid, service standards and crew resource management.</p>
+        <div class="meta"><b>18</b> courses · <b>72</b> documents</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= COURSES ======================= -->
+<section class="section-pad" id="courses">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">Featured Courses</span>
+        <h2 class="h-display h-lg">Start Learning Today</h2>
+      </div>
+      <p class="lede">Video lessons, quizzes and downloadable notes in every course. Finish with a shareable certificate.</p>
+    </div>
+
+    <div class="crs-grid reveal" data-stagger>
+      <article class="crs">
+        <div class="crs-cover cov-a">
+          <span class="pill">Beginner</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+        </div>
+        <div class="crs-body">
+          <span class="tag">Pilot</span>
+          <h3>Private Pilot Ground School</h3>
+          <div class="crs-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6.5v11l9-5.5z"/></svg>46 lessons</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>32 h</span>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="#contact">Enroll</a>
+        </div>
+      </article>
+
+      <article class="crs">
+        <div class="crs-cover cov-b">
+          <span class="pill pill-o">Intermediate</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>
+        </div>
+        <div class="crs-body">
+          <span class="tag">Avionics</span>
+          <h3>Aircraft Electrical &amp; Wiring Fundamentals</h3>
+          <div class="crs-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6.5v11l9-5.5z"/></svg>38 lessons</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>24 h</span>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="#contact">Enroll</a>
+        </div>
+      </article>
+
+      <article class="crs">
+        <div class="crs-cover cov-c">
+          <span class="pill pill-o">Intermediate</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6a2 2 0 0 0 0 2.8l.6.6a2 2 0 0 0 2.8 0l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.8-.7-.7-2.8z"/></svg>
+        </div>
+        <div class="crs-body">
+          <span class="tag">A&amp;P</span>
+          <h3>Airframe Structures &amp; Inspection</h3>
+          <div class="crs-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6.5v11l9-5.5z"/></svg>52 lessons</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>40 h</span>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="#contact">Enroll</a>
+        </div>
+      </article>
+
+      <article class="crs">
+        <div class="crs-cover cov-d">
+          <span class="pill">Beginner</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.4"/><path d="M5.5 16.5c.6-2 1.9-3 3.5-3s2.9 1 3.5 3"/><path d="M15 9h4M15 13h4"/></svg>
+        </div>
+        <div class="crs-body">
+          <span class="tag">Flight Attendant</span>
+          <h3>Cabin Safety &amp; Emergency Procedures</h3>
+          <div class="crs-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6.5v11l9-5.5z"/></svg>30 lessons</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>18 h</span>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="#contact">Enroll</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= DOCUMENT LIBRARY ======================= -->
+<section class="section-pad library" id="library">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">Document Library</span>
+        <h2 class="h-display h-lg">Study Documents &amp; Manuals</h2>
+      </div>
+      <p class="lede">Curated PDFs, checklists and workbooks — every document gets its own cover, free with enrollment and updated with every regulation change.</p>
+    </div>
+
+    <div class="dgrid reveal" data-stagger>
+      <article class="dcard">
+        <div class="dcover" style="--c1:#24344E;--c2:#10161F">
+          <svg viewBox="0 0 96 96" fill="none">
+            <path d="M48 30 C40 24 28 23 20 26 L20 66 C28 63 40 64 48 70 C56 64 68 63 76 66 L76 26 C68 23 56 24 48 30 Z" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M48 30 V70" stroke="#FFFFFF" stroke-width="3"/>
+            <path d="M27 34 h14 M27 42 h14 M55 34 h14 M55 42 h14" stroke="rgba(255,255,255,.55)" stroke-width="2.4"/>
+            <path d="M38 14 L48 20 L58 14 L48 8 Z" fill="#FF8A3D"/>
+          </svg>
+          <span class="dpdf">PDF</span>
+        </div>
+        <div class="dbody">
+          <span class="dmaj">Pilot</span>
+          <h3>FAR/AIM Quick-Reference Study Guide</h3>
+          <div class="dmeta">PDF · 96 pages · 8.4 MB</div>
+          <a class="btn btn-orange btn-sm" href="#contact">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><path d="M12 4v12M6 12l6 6 6-6"/><path d="M4 21h16"/></svg></a>
+        </div>
+      </article>
+      <article class="dcard">
+        <div class="dcover" style="--c1:#2C4160;--c2:#131F33">
+          <svg viewBox="0 0 96 96" fill="none">
+            <circle cx="48" cy="48" r="30" stroke="#FFFFFF" stroke-width="3"/>
+            <path d="M52 26 L38 52 h10 L44 70 L60 42 h-10 Z" fill="#FF8A3D"/>
+            <circle cx="20" cy="48" r="3" fill="#FFFFFF"/><circle cx="76" cy="48" r="3" fill="#FFFFFF"/>
+            <path d="M23 48 h-8 M73 48 h8" stroke="#FFFFFF" stroke-width="2.4"/>
+          </svg>
+          <span class="dpdf">PDF</span>
+        </div>
+        <div class="dbody">
+          <span class="dmaj">Avionics</span>
+          <h3>A320 Electrical System Overview</h3>
+          <div class="dmeta">PDF · 64 pages · 5.9 MB</div>
+          <a class="btn btn-orange btn-sm" href="#contact">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><path d="M12 4v12M6 12l6 6 6-6"/><path d="M4 21h16"/></svg></a>
+        </div>
+      </article>
+      <article class="dcard">
+        <div class="dcover" style="--c1:#46587A;--c2:#1A2438">
+          <svg viewBox="0 0 96 96" fill="none">
+            <circle cx="44" cy="48" r="28" stroke="#FFFFFF" stroke-width="3"/>
+            <circle cx="44" cy="48" r="6" fill="#FFFFFF"/>
+            <path d="M44 22 V74 M21 35 L67 61 M21 61 L67 35" stroke="rgba(255,255,255,.7)" stroke-width="2.6"/>
+            <path d="M62 62 l7 7 13 -14" stroke="#FF8A3D" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+          <span class="dpdf">PDF</span>
+        </div>
+        <div class="dbody">
+          <span class="dmaj">A&amp;P</span>
+          <h3>Powerplant Inspection Checklist</h3>
+          <div class="dmeta">PDF · 12 pages · 1.1 MB</div>
+          <a class="btn btn-orange btn-sm" href="#contact">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><path d="M12 4v12M6 12l6 6 6-6"/><path d="M4 21h16"/></svg></a>
+        </div>
+      </article>
+      <article class="dcard">
+        <div class="dcover" style="--c1:#B4562A;--c2:#6E2E12">
+          <svg viewBox="0 0 96 96" fill="none">
+            <rect x="22" y="18" width="34" height="60" rx="4" stroke="#FFFFFF" stroke-width="3"/>
+            <circle cx="62" cy="30" r="5" fill="#FFFFFF"/>
+            <path d="M62 37 L56 52 L64 48 L62 64 M56 52 L50 46 M64 48 L70 56" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M66 24 h14 M76 18 l6 6 -6 6" stroke="#FF8A3D" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="dpdf">PDF</span>
+        </div>
+        <div class="dbody">
+          <span class="dmaj">Cabin Crew</span>
+          <h3>Cabin Emergency Equipment Handbook</h3>
+          <div class="dmeta">PDF · 48 pages · 4.2 MB</div>
+          <a class="btn btn-orange btn-sm" href="#contact">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><path d="M12 4v12M6 12l6 6 6-6"/><path d="M4 21h16"/></svg></a>
+        </div>
+      </article>
+      <article class="dcard">
+        <div class="dcover" style="--c1:#1E5866;--c2:#0E2B33">
+          <svg viewBox="0 0 96 96" fill="none">
+            <path d="M32 56 a12 12 0 1 1 4 -23 a16 16 0 0 1 30 6 a10 10 0 0 1 -2 19 z" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M24 66 h26 M34 74 h26" stroke="#FF8A3D" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M50 66 q5 0 5 -4 M60 74 q5 0 5 -4" stroke="#FF8A3D" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+          </svg>
+          <span class="dpdf">PDF</span>
+        </div>
+        <div class="dbody">
+          <span class="dmaj">Pilot</span>
+          <h3>METAR &amp; TAF Decoding Workbook</h3>
+          <div class="dmeta">PDF · 30 pages · 2.6 MB</div>
+          <a class="btn btn-orange btn-sm" href="#contact">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><path d="M12 4v12M6 12l6 6 6-6"/><path d="M4 21h16"/></svg></a>
+        </div>
+      </article>
+      <article class="dcard">
+        <div class="dcover" style="--c1:#33476B;--c2:#161F30">
+          <svg viewBox="0 0 96 96" fill="none">
+            <rect x="16" y="38" width="18" height="20" rx="3" stroke="#FFFFFF" stroke-width="3"/>
+            <path d="M22 44 h6 M22 52 h6" stroke="#FFFFFF" stroke-width="2.4"/>
+            <path d="M34 48 h14 q6 0 6 -6 v-8 q0 -6 6 -6 h16" stroke="#FFFFFF" stroke-width="3" fill="none"/>
+            <path d="M48 48 q6 0 6 6 v8 q0 6 6 6 h16" stroke="#FF8A3D" stroke-width="3" fill="none"/>
+            <circle cx="78" cy="28" r="4" fill="#FFFFFF"/><circle cx="78" cy="68" r="4" fill="#FF8A3D"/>
+          </svg>
+          <span class="dpdf">PDF</span>
+        </div>
+        <div class="dbody">
+          <span class="dmaj">Avionics</span>
+          <h3>Avionics Wiring Diagram Basics</h3>
+          <div class="dmeta">PDF · 58 pages · 6.7 MB</div>
+          <a class="btn btn-orange btn-sm" href="#contact">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><path d="M12 4v12M6 12l6 6 6-6"/><path d="M4 21h16"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= STATS ======================= -->
+<section class="section-pad stats-band">
+  <div class="container">
+    <div class="stats reveal" data-stagger>
+      <div class="stat"><div class="num-row"><span class="num" data-count="42">0</span><span class="suffix">K+</span></div><div class="lbl">Students Enrolled</div></div>
+      <div class="stat"><div class="num-row"><span class="num" data-count="120">0</span><span class="suffix">+</span></div><div class="lbl">Courses</div></div>
+      <div class="stat"><div class="num-row"><span class="num" data-count="900">0</span><span class="suffix">+</span></div><div class="lbl">Documents</div></div>
+      <div class="stat"><div class="num-row"><span class="num" data-count="60">0</span><span class="suffix">+</span></div><div class="lbl">Certified Instructors</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= TESTIMONIALS ======================= -->
+<section class="section-pad" id="students">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">Student Words</span>
+        <h2 class="h-display h-lg">From the Flight Line</h2>
+      </div>
+    </div>
+    <div class="tst-grid reveal" data-stagger>
+      <article class="tst">
+        <span class="q" aria-hidden="true">&rdquo;</span>
+        <p>The wiring-fundamentals course explained in six hours what a year of shop shadowing never did. I passed my avionics module on the first attempt.</p>
+        <div class="tst-who">
+          <span class="avatar">AC</span>
+          <div>
+            <div class="n">Amara Chen</div>
+            <div class="r">Avionics Student</div>
+          </div>
+        </div>
+      </article>
+      <article class="tst">
+        <span class="q" aria-hidden="true">&rdquo;</span>
+        <p>I study the A&amp;P documents on night shift breaks and do the quizzes on my phone. The inspection checklists are the exact ones we use in the hangar.</p>
+        <div class="tst-who">
+          <span class="avatar">DR</span>
+          <div>
+            <div class="n">Diego Ruiz</div>
+            <div class="r">A&amp;P Apprentice</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CTA ======================= -->
+<section class="cta-band" id="contact">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <span class="eyebrow" style="justify-content:center">Ready When You Are</span>
+      <h2 class="h-display h-lg" style="margin-top:16px">Cleared for Takeoff?</h2>
+      <p>Create a free account, pick your major, and start your first lesson in under two minutes. No credit card required.</p>
+      <a class="btn btn-primary" href="#home">Create Free Account
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FOOTER ======================= -->
+<footer>
+  <div class="container">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="brand" href="#home" aria-label="TATLEARN Aviation Academy home">
+          <span class="brand-mark" aria-hidden="true">T</span>
+          <span><span class="brand-name">TAT<span class="brand-learn">LEARN</span></span><span class="brand-sub">Aviation Academy</span></span>
+        </a>
+        <p>The learning platform for the aviation industry — courses and documents for pilots, cabin crew, A&amp;P mechanics and avionics engineers.</p>
+      </div>
+      <div class="f-col">
+        <h4>Majors</h4>
+        <ul>
+          <li><a href="#majors">Pilot</a></li>
+          <li><a href="#majors">Avionics</a></li>
+          <li><a href="#majors">A&amp;P Maintenance</a></li>
+          <li><a href="#majors">Flight Attendant</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#library">Document Library</a></li>
+          <li><a href="#students">Student Stories</a></li>
+          <li><a href="#contact">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@tatlearn.com">hello@tatlearn.com</a></li>
+          <li><a href="tel:+12125550142">+1 (212) 555-0142</a></li>
+          <li><a href="#contact">Support Center</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 TATLEARN Aviation Academy. All rights reserved.</span>
+      <span class="links"><a href="#home">Privacy</a><a href="#home">Terms</a><a href="#home">Instagram</a><a href="#home">LinkedIn</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Pause SVG scene animations if the user prefers reduced motion */
+  if(rm){
+    document.querySelectorAll('svg').forEach(function(s){
+      if(s.pauseAnimations) s.pauseAnimations();
+    });
+  }
+
+  /* Navbar scroll state */
+  var nav = document.getElementById('nav');
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 50); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* Mobile menu */
+  var mbtn = document.getElementById('menuBtn'),
+      mmenu = document.getElementById('mmenu'),
+      mclose = document.getElementById('menuClose');
+  function closeMenu(){ mmenu.classList.remove('open'); mbtn.setAttribute('aria-expanded','false'); }
+  mbtn.addEventListener('click', function(){ mmenu.classList.add('open'); mbtn.setAttribute('aria-expanded','true'); });
+  mclose.addEventListener('click', closeMenu);
+  mmenu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+
+  /* Stagger delays for grouped reveals */
+  document.querySelectorAll('[data-stagger]').forEach(function(group){
+    Array.prototype.forEach.call(group.children, function(child, i){
+      child.style.transitionDelay = (i * 110) + 'ms';
+    });
+  });
+
+  /* Reveal on scroll */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* Stat counters */
+  var counted = false;
+  var statIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting && !counted){
+        counted = true;
+        document.querySelectorAll('.num').forEach(function(n){
+          var target = +n.getAttribute('data-count'), start = null;
+          if(rm){ n.textContent = target; return; }
+          function step(ts){
+            if(!start) start = ts;
+            var p = Math.min((ts - start) / 1400, 1);
+            n.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+            if(p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+        statIO.disconnect();
+      }
+    });
+  }, {threshold:.4});
+  var statsEl = document.querySelector('.stats');
+  if(statsEl) statIO.observe(statsEl);
+})();
+</script>
+</body>
+</html>
